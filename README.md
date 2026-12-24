@@ -97,9 +97,11 @@ $handler = function (OrderPlaced $event): void { /* ... */ };
 
 $provider->addListener(OrderPlaced::class, $handler, priority: 5);
 
-// Must pass the exact same callable reference and priority
+// Pass the same callable and priority ("$object->method(...)" may be written again)
 $provider->removeListener(OrderPlaced::class, $handler, priority: 5);
 ```
+
+> With a provider shared between requests (worker mode), register the listeners once, when the application starts: added on each request, they pile up.
 
 ### 6. Listener resolution — class hierarchy
 
